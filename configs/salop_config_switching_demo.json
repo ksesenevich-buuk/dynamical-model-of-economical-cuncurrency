@@ -1,0 +1,72 @@
+{
+  "tau": [
+    1.001694,
+    0.874731,
+    1.164847
+  ],
+  "mu": [
+    1.101174,
+    0.940736,
+    0.958089
+  ],
+  "beta": 0.98914,
+  "S": [
+    [0.0, 0.14, 0.01],
+    [0.14, 0.0, 0.01],
+    [0.25, 0.25, 0.0]
+  ],
+  "x0": [
+    0.0,
+    0.520089,
+    0.31614
+  ],
+  "T": 20,
+  "choice_model": "logit",
+  "logit_sigma": 0.04,
+  "logit_grid_size": 301,
+  "regimes": {
+    "S": 1
+  },
+  "optimizer": {
+    "nash": {
+      "n_probe": 41,
+      "refine_top": 3,
+      "seed": 42,
+      "xatol": 0.00001,
+      "maxiter": 60
+    },
+    "leader": {
+      "n_probe": 21,
+      "refine_top": 2,
+      "seed": 202,
+      "xatol": 0.0001,
+      "maxiter": 30
+    },
+    "follower": {
+      "n_probe": 21,
+      "refine_top": 2,
+      "seed": 303,
+      "xatol": 0.0001,
+      "maxiter": 25
+    }
+  },
+  "dynamics": {
+    "nash_max_outer": 60,
+    "nash_damping": 0.5,
+    "follower_max_outer": 20,
+    "follower_profit_tol": 0.00001,
+    "follower_damping": 0.5,
+    "verbose": true
+  },
+  "plots": {
+    "output_dir": "plots/sh_plots_switching_demo",
+    "show": true,
+    "csv_row_step": 1,
+    "diagnostics": [
+      "positions",
+      "Pi",
+      "r",
+      "ltv"
+    ]
+  }
+}
